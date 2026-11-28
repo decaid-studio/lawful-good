@@ -25,6 +25,18 @@ publishes DECAID's own governance recommendations for it.
 **Governance, not compliance.** This repository helps you run AI systems well. It does not
 show conformity with any law or standard.
 
+## Where it fits
+
+Requirements come from outside: laws, sector rules, standards. An AI policy turns them into
+rules, and operations turn the rules into tasks. lawful-good refers to the requirements and
+covers the policy, but its focus is operations: what to do with a tool, a use case or an
+agent today. How requirements are derived is explained in DECAID's first white paper.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/einordnung-en-dark@2x.png">
+  <img src="assets/einordnung-en-light@2x.png" width="100%" alt="Where lawful-good fits: external requirements (EU AI Act, GDPR, IT security law, copyright, works council law, standards) are turned into rules (AI policy, roles), which are turned into operational tasks: AI inventory and tool approval (planned), EU AI Act triage, agent levels and controls, assessment gates G0 to G5, labelling (planned). Triggers keep every case current; a person decides at every gate.">
+</picture>
+
 ## What's inside
 
 | Content | Question it answers | Format |
@@ -98,6 +110,9 @@ items per gate and reassessment triggers on request. The script needs Python 3 a
 
 ## Roadmap
 
+- **AI inventory and tool approval**: criteria and a decision tree for approving AI tools and
+  platforms, with an entry in the AI inventory (next release)
+- **Labelling**: a decision tree for when and how to label AI-generated content (next release)
 - **More modules** for the assessment catalog, e.g. third-country transfers, copyright and
   licences, employees and co-determination, own development and training
 - **Example governance agent**: takes in a use case from e-mail or a ticket, runs it through
@@ -149,6 +164,16 @@ Governance-Empfehlungen von DECAID.
 
 **Governance, nicht Compliance.** Das Repository hilft, KI-Systeme gut zu betreiben. Es weist
 keine Konformität mit Gesetzen oder Normen nach.
+
+Einordnung: Anforderungen kommen von außen, die Richtlinie macht daraus Regeln, der Betrieb
+macht daraus Aufgaben. lawful-good verweist auf die Anforderungen und deckt die Richtlinie ab,
+der Schwerpunkt liegt aber im Betrieb. Wie man Anforderungen herleitet, beschreibt das erste
+Whitepaper von DECAID.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/einordnung-de-dark@2x.png">
+  <img src="assets/einordnung-de-light@2x.png" width="100%" alt="Wo lawful-good ansetzt: Anforderungen von außen (EU AI Act, DSGVO, IT-Sicherheitsrecht, Urheberrecht, Betriebsverfassung, Normen) werden zu Regeln (KI-Richtlinie, Rollen) und daraus zu operativen Aufgaben: KI-Inventar und Toolfreigabe (geplant), Vorprüfung EU AI Act, Level und Kontrollen für Agenten, Prüfkatalog G0 bis G5, Kennzeichnung (geplant). Trigger halten jeden Fall aktuell, an jedem Gate entscheidet ein Mensch.">
+</picture>
 
 Inhalt:
 

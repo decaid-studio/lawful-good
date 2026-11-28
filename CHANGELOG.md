@@ -15,6 +15,14 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Labelling decision tree (DE/EN) for AI-generated images, video, audio and text: standard
+  editing, deepfakes, artistic works, texts on matters of public interest, with a record and
+  parallel checks. Run with `python tools/lg.py triage --tree eu-ai-act-labelling` or the
+  skill's `labelling` command.
+- Orientation diagram "Where lawful-good fits" (DE/EN) in the README, with AI literacy as the
+  foundation and a link to DECAID's first white paper.
+
 ## [0.1.0] - 2026-11-27
 
 First public release.

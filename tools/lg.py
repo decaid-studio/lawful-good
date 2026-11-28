@@ -6,6 +6,7 @@
                                        # and the agent skill as dist/lawful-good-skill.zip
   python tools/lg.py build --internal  # also include crosswalks marked "internal"
   python tools/lg.py triage            # walk through the EU AI Act triage interactively (--lang en)
+  python tools/lg.py triage --tree eu-ai-act-labelling   # labelling of AI-generated content
 
 Crosswalks marked "internal" are only bundled with --internal.
 """
@@ -204,8 +205,8 @@ def build(include_internal: bool) -> int:
     return 0
 
 
-def triage(lang: str) -> int:
-    path = ROOT / "catalog" / "decision-trees" / "eu-ai-act-triage.yaml"
+def triage(lang: str, name: str = "eu-ai-act-triage") -> int:
+    path = ROOT / "catalog" / "decision-trees" / f"{name}.yaml"
     tree = load(path)
     nodes = {n["id"]: n for n in tree["nodes"]}
     outcomes = {o["id"]: o for o in tree["outcomes"]}
@@ -274,9 +275,11 @@ def main() -> int:
     b.add_argument("--internal", action="store_true", help="include crosswalks marked internal")
     t = sub.add_parser("triage")
     t.add_argument("--lang", choices=["de", "en"], default="de")
+    t.add_argument("--tree", choices=sorted(p.stem for p in (ROOT / "catalog" / "decision-trees").glob("*.yaml")),
+                   default="eu-ai-act-triage", help="which decision tree to walk")
     args = ap.parse_args()
     if args.cmd == "triage":
-        return triage(args.lang)
+        return triage(args.lang, args.tree)
     return validate() if args.cmd == "validate" else build(args.internal)
 
 

@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "skill" / "lawful-good" / "scripts"))
 import lawful_good as lg  # noqa: E402
 
 BUNDLE = json.loads((ROOT / "dist" / "lawful-good.json").read_text("utf-8"))
-TREE = BUNDLE["decision_trees"][0]
+TREE = next(t for t in BUNDLE["decision_trees"] if t["id"] == "decaid.eu-ai-act-triage")
 FRAMEWORK = BUNDLE["frameworks"][0]
 CATALOG = BUNDLE["assessment_catalogs"][0]
 CRITICAL = {n["id"] for n in TREE["nodes"] if n.get("critical")}
@@ -55,6 +55,37 @@ class Triage(unittest.TestCase):
     def test_unverified_tree_is_flagged(self):
         _, step = next(all_paths())
         self.assertEqual(bool(step["notices"]), TREE["verification"]["status"] == "unverified")
+
+
+LABELLING = next(t for t in BUNDLE["decision_trees"] if t["id"] == "decaid.eu-ai-act-labelling")
+
+
+def label_paths(given=()):
+    step = lg.triage(LABELLING, list(given), "de")
+    if step["status"] == "outcome":
+        yield given, step
+        return
+    for answer in step["answers"]:
+        yield from label_paths((*given, (step["node"], answer["id"])))
+
+
+class Labelling(unittest.TestCase):
+    def test_every_path_ends_with_a_clear_type(self):
+        critical = {n["id"] for n in LABELLING["nodes"] if n.get("critical")}
+        types = set()
+        for given, step in label_paths():
+            types.add(step["outcome"]["type"])
+            self.assertEqual(step["record"]["approved-by"], "")
+            if any(node in critical and answer == "unclear" for node, answer in given):
+                self.assertEqual(step["outcome"]["type"], "stop", given)
+        self.assertEqual(types, {"obligation", "no-obligation", "stop"})
+
+    def test_doubt_never_ends_in_the_all_clear(self):
+        """'unclear' on a non-critical question keeps asking; it never leads straight to no-obligation."""
+        for given, step in label_paths():
+            node, answer = given[-1]
+            if answer == "unclear":
+                self.assertNotEqual(step["outcome"]["type"], "no-obligation", given)
 
 
 class Catalog(unittest.TestCase):
@@ -99,7 +130,7 @@ class CommandLine(unittest.TestCase):
     def test_every_output_carries_the_disclaimer(self):
         gate, level = CATALOG["gates"][0]["id"], FRAMEWORK["levels"][0]["id"]
         for lang in ("de", "en"):
-            for argv in (["triage"], ["triage", f"{TREE['start']}=unclear"], ["levels"],
+            for argv in (["triage"], ["triage", f"{TREE['start']}=unclear"], ["labelling"], ["levels"],
                          ["controls", level], ["gate", gate], ["triggers"]):
                 code, out = self.run_main("--lang", lang, *argv)
                 self.assertEqual(code, 0, argv)

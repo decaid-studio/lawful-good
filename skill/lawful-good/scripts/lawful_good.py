@@ -2,6 +2,7 @@
 """lawful-good skill: read the rulebook without loading it whole.
 
   python scripts/lawful_good.py triage [node=answer ...]
+  python scripts/lawful_good.py labelling [node=answer ...]
   python scripts/lawful_good.py levels
   python scripts/lawful_good.py controls <level-id>
   python scripts/lawful_good.py gate <gate-id> [--module <module-id> ...]
@@ -216,6 +217,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("triage")
     t.add_argument("answers", nargs="*", type=parse_answer, metavar="node=answer")
+    lb = sub.add_parser("labelling")
+    lb.add_argument("answers", nargs="*", type=parse_answer, metavar="node=answer")
     sub.add_parser("levels")
     sub.add_parser("controls").add_argument("level", type=an_id)
     g = sub.add_parser("gate")
@@ -229,12 +232,13 @@ def main(argv: list[str] | None = None) -> int:
     except FileNotFoundError:
         print(f"{DATA} not found; build it with `python tools/lg.py build`", file=sys.stderr)
         return 2
-    tree = bundle["decision_trees"][0]
+    trees = {t["id"]: t for t in bundle["decision_trees"]}
     framework = bundle["frameworks"][0]
     catalog = bundle["assessment_catalogs"][0]
     try:
-        if args.cmd == "triage":
-            result = triage(tree, args.answers, args.lang)
+        if args.cmd in ("triage", "labelling"):
+            tree_id = "decaid.eu-ai-act-triage" if args.cmd == "triage" else "decaid.eu-ai-act-labelling"
+            result = triage(trees[tree_id], args.answers, args.lang)
         elif args.cmd == "levels":
             result = levels(framework, args.lang)
         elif args.cmd == "controls":

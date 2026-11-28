@@ -25,6 +25,13 @@ of every answer you give.
   classification.
 - Report the tree's `parallel_checks` with every outcome. The triage covers the AI Act only.
 
+## Labelling
+
+When a use case produces images, video, audio or text, walk `decaid.eu-ai-act-labelling` the
+same way, once per kind of content. `outcome.type` is `obligation` (disclose as described),
+`no-obligation` (document the reasoning) or `stop` (clarify before publishing; disclose as a
+precaution until then). Prefill its `record` as for the triage.
+
 ## Data model
 
 - `frameworks[].levels[]` – clearance levels with `capabilities` (upper bound of what an

@@ -1,0 +1,463 @@
+# Labelling of AI-generated content – decision tree for deployers
+# Content license: CC BY 4.0 (see LICENSE-CONTENT). © DECAID Group GmbH.
+# Questions refer to Art. 50 and Art. 3 No. 60 of Regulation (EU) 2024/1689 as amended by
+# Regulation (EU) 2026/1744. This tree is not a legal assessment. German is the original;
+# English is a machine-assisted translation pending review.
+
+schema_version: "0.1"
+kind: decision-tree
+id: decaid.eu-ai-act-labelling
+title:
+  de: Kennzeichnung KI-erzeugter Inhalte
+  en: Labelling AI-generated content
+version: 0.1.0
+publisher: DECAID Group GmbH
+license: CC-BY-4.0
+law_version: Regulation (EU) 2024/1689, consolidated version 02024R1689-20260727
+verification:
+  status: unverified
+  date: 2026-11-28
+  note: >-
+    First version, based on DECAID's labelling decision tree from client work and webinars.
+    Questions reference articles only. Practical guidelines and codes of practice under
+    Art. 50(7) may refine the interpretation; a legal review is recommended.
+translation_status: machine-assisted-review-needed
+
+disclaimer:
+  de: >-
+    Dieser Entscheidungsbaum dient der Orientierung, ob und wie KI-erzeugte oder
+    KI-veränderte Inhalte offenzulegen sind. Er ist keine Rechtsberatung und ersetzt keine
+    rechtliche Einordnung im Einzelfall. Maßgeblich ist der Gesetzestext in der jeweils
+    geltenden Fassung, ergänzt um Leitlinien und Verhaltenskodizes nach Art. 50 Abs. 7.
+  en: >-
+    This decision tree gives orientation on whether and how AI-generated or AI-manipulated
+    content has to be disclosed. It is not legal advice and does not replace a legal
+    assessment in the individual case. The law in its current version is authoritative,
+    together with guidelines and codes of practice under Art. 50(7).
+
+principles:
+  - de: Der Baum prüft die Pflichten als Betreiber, also als Organisation, die KI-Inhalte erzeugt und verwendet. Die maschinenlesbare Markierung durch den Anbieter des KI-Tools (Art. 50 Abs. 2) ersetzt die Offenlegung durch den Betreiber nicht.
+    en: The tree checks the obligations of a deployer, that is an organisation that creates and uses AI content. Machine-readable marking by the provider of the AI tool (Art. 50(2)) does not replace disclosure by the deployer.
+  - de: Bei gemischten Inhalten, etwa Bild mit Text, den Baum für jeden Bestandteil durchlaufen.
+    en: For mixed content, such as an image with text, run the tree for each part.
+  - de: Im Zweifel weiterfragen statt Entwarnung geben. Bei kritischen Fragen führt „unklar“ zum Stopp.
+    en: When in doubt, keep asking rather than give the all-clear. For critical questions, "unclear" leads to a stop.
+  - de: Wo offengelegt werden muss, dann spätestens bei der ersten Interaktion oder Aussetzung, klar, eindeutig und barrierefrei (Art. 50 Abs. 5).
+    en: Where disclosure is required, it has to be given at the latest at the first interaction or exposure, in a clear, distinguishable and accessible manner (Art. 50(5)).
+  - de: Auch ohne Pflicht immer fragen, ob eine freiwillige Kennzeichnung Vertrauen schafft.
+    en: Even without an obligation, always ask whether voluntary labelling builds trust.
+  - de: Das Ergebnis wird nach dem Protokoll unten dokumentiert und bei neuen Formaten, Kanälen oder Tools erneut durchlaufen.
+    en: The result is documented using the record below and the tree is run again for new formats, channels or tools.
+
+start: ai-used
+
+record:
+  description:
+    de: >-
+      Protokoll je Inhalt oder je Inhaltsformat (etwa „Produktbilder im Onlineshop“). Ein Agent
+      darf es vorbefüllen; das Ergebnis bestätigt und gibt ein Mensch frei.
+    en: >-
+      Record per piece of content or per content format (such as "product images in the online
+      shop"). An agent may prefill it; a person confirms and approves the result.
+  fields:
+    - id: content
+      required: true
+      label: { de: Inhalt oder Format mit Kanal, en: Content or format with channel }
+      links: [G3-06]
+    - id: tool
+      required: true
+      label: { de: Eingesetztes KI-Tool mit Version, en: AI tool used and version }
+    - id: tree-version
+      required: true
+      label: { de: Version dieses Entscheidungsbaums und Gesetzesstand, en: Version of this decision tree and law version }
+    - id: answers
+      required: true
+      label: { de: Jede Frage mit Antwort und Begründung, en: Each question with answer and justification }
+    - id: outcome
+      required: true
+      label: { de: Ergebnis, en: Outcome }
+    - id: flags
+      required: true
+      label: { de: Gesammelte Hinweise, en: Collected notes }
+    - id: label-text
+      required: false
+      label: { de: Wortlaut und Platz des Hinweises, en: Wording and placement of the notice }
+      links: [G4-09]
+    - id: assessed-by
+      required: true
+      label: { de: Wer hat eingestuft (Person oder Agent), en: Who classified (person or agent) }
+    - id: approved-by
+      required: true
+      label: { de: Wer hat das Ergebnis freigegeben (immer ein Mensch), en: Who approved the result (always a person) }
+    - id: date
+      required: true
+      label: { de: Datum, en: Date }
+
+parallel_checks:
+  - text: { de: Persönlichkeitsrechte und Recht am eigenen Bild bei realen Personen, en: Personality rights and the right to one's own image for real people }
+    refs: ["KUG", "DSGVO / GDPR"]
+    links: [G2-02]
+  - text: { de: Urheberrecht und Lizenzen der Ausgangsmaterialien, en: Copyright and licences of the source material }
+    refs: ["UrhG", "(EU) 2019/790"]
+    links: [G1-04]
+  - text: { de: Irreführende Werbung, en: Misleading advertising }
+    refs: ["UWG"]
+    links: [G1-04]
+  - text: { de: "Kennzeichnungsregeln der Plattformen, auf denen veröffentlicht wird", en: "Labelling rules of the platforms the content is published on" }
+    refs: []
+    links: [G4-09]
+
+flags:
+  - id: provider-marking
+    text:
+      de: >-
+        Die maschinenlesbare Markierung des KI-Tools (Metadaten, Wasserzeichen) nicht entfernen.
+        Sie ist Pflicht des Anbieters und ersetzt die Offenlegung durch euch nicht.
+      en: >-
+        Do not remove the AI tool's machine-readable marking (metadata, watermarks). It is the
+        provider's obligation and does not replace your disclosure.
+    refs: ["Art. 50 Abs. 2"]
+    applies_from: "2026-08-02"
+    links: [G4-09]
+  - id: context-amplified
+    text:
+      de: >-
+        Der Kontext verstärkt die Wirkung, etwa durch Reichweite, Autorität, einen Aufruf zum
+        Handeln oder den Bezug zu echten Ereignissen. Besonders sorgfältig offenlegen.
+      en: >-
+        The context amplifies the effect, for example through reach, authority, a call to action
+        or a link to real events. Disclose with particular care.
+    refs: ["Art. 3 Nr. 60", "Art. 50 Abs. 4"]
+
+nodes:
+  - id: ai-used
+    critical: true
+    refs: ["Art. 3 Nr. 1", "Art. 50"]
+    question:
+      de: Wird bei der Erstellung oder Veränderung des Inhalts KI eingesetzt?
+      en: Is AI used to create or alter the content?
+    help:
+      de: >-
+        Gemeint ist ein KI-System, das den Inhalt erzeugt oder verändert, etwa ein Bild-, Video-,
+        Stimm- oder Textgenerator. Ein Tool zum Recherchieren, dessen Ergebnis ein Mensch selbst
+        neu formuliert, zählt nicht dazu.
+      en: >-
+        This means an AI system that generates or alters the content, such as an image, video,
+        voice or text generator. A research tool whose result a person rewrites in their own
+        words does not count.
+    answers:
+      - { id: "yes", label: { de: Ja, en: "Yes" }, next: content-type, flags: [provider-marking] }
+      - { id: "no", label: { de: Nein, en: "No" }, outcome: no-ai }
+      - { id: unclear, label: { de: Unklar, en: Unclear }, outcome: stop-clarify }
+
+  - id: content-type
+    critical: true
+    refs: ["Art. 50 Abs. 4"]
+    question:
+      de: Um welche Art von Inhalt geht es?
+      en: What kind of content is it?
+    answers:
+      - id: media
+        label: { de: "Bild, Ton oder Video", en: "Image, audio or video" }
+        next: substantial-change
+      - id: text
+        label: { de: Text, en: Text }
+        next: text-public
+      - { id: unclear, label: { de: Unklar, en: Unclear }, outcome: stop-clarify }
+
+  - id: substantial-change
+    critical: true
+    refs: ["Art. 50 Abs. 2", "Art. 3 Nr. 60"]
+    question:
+      de: >-
+        Verändert oder erzeugt die KI den Inhalt mehr als bei einer unterstützenden
+        Standardbearbeitung, also inhaltlich?
+      en: >-
+        Does the AI create or alter the content beyond an assisting function for standard
+        editing, that is in substance?
+    help:
+      de: >-
+        Standardbearbeitung: etwa Farb- und Belichtungskorrektur, Rauschunterdrückung, Zuschnitt,
+        Schärfen. Inhaltlich: neue oder entfernte Personen und Objekte, anderer Hintergrund oder
+        Ort, veränderte Mimik, Stimme oder Aussage, vollständig erzeugte Inhalte. Die Ausnahme
+        für Standardbearbeitung steht in Art. 50 Abs. 2 für die Anbieter-Markierung; für
+        Betreiber zählt, ob der Inhalt danach als Deepfake gelten kann.
+      en: >-
+        Standard editing: for example colour and exposure correction, noise reduction, cropping,
+        sharpening. In substance: people or objects added or removed, a different background or
+        place, changed facial expression, voice or statement, fully generated content. The
+        exception for standard editing is set out in Art. 50(2) for provider marking; for
+        deployers, what counts is whether the result can be a deepfake.
+    answers:
+      - { id: "yes", label: { de: "Ja, inhaltlich", en: "Yes, in substance" }, next: resembles-real }
+      - { id: "no", label: { de: "Nein, nur Standardbearbeitung", en: "No, only standard editing" }, outcome: no-obligation-standard }
+      - { id: unclear, label: { de: Unklar, en: Unclear }, outcome: stop-clarify }
+
+  - id: resembles-real
+    refs: ["Art. 3 Nr. 60"]
+    question:
+      de: Ähnelt der Inhalt wirklichen Personen, Gegenständen, Orten, Einrichtungen oder Ereignissen?
+      en: Does the content resemble existing persons, objects, places, entities or events?
+    help:
+      de: >-
+        Das gilt für reale Personen und Orte, kann aber auch für erfundene gelten, die
+        realistisch wirken. Nicht gemeint sind erkennbar fantasievolle oder abstrakte
+        Darstellungen. Im Zweifel „unklar“ wählen, dann geht der Baum mit der nächsten Frage
+        weiter.
+      en: >-
+        This covers real persons and places, but can also cover invented ones that look
+        realistic. Clearly imaginary or abstract depictions are not meant. When in doubt choose
+        "unclear"; the tree then continues with the next question.
+    answers:
+      - { id: "yes", label: { de: Ja, en: "Yes" }, next: appears-authentic }
+      - { id: "no", label: { de: "Nein, rein fantasievoll oder abstrakt", en: "No, purely imaginary or abstract" }, outcome: no-obligation-abstract }
+      - { id: unclear, label: { de: Unklar, en: Unclear }, next: appears-authentic }
+
+  - id: appears-authentic
+    refs: ["Art. 3 Nr. 60"]
+    question:
+      de: >-
+        Könnte das Publikum den Inhalt aus dem Kontext fälschlicherweise für echt oder
+        wahrheitsgemäß halten?
+      en: >-
+        Could the audience, given the context, falsely take the content to be authentic or
+        truthful?
+    help:
+      de: >-
+        Der Kontext kann die Wirkung verstärken: Verbreitung über Werbung oder Reichweite,
+        Auftreten als echte Person oder Autorität, ein Aufruf zum Handeln (Geld, Wahl,
+        Gesundheit, Sicherheit) oder der Bezug zu echten Ereignissen. Im Zweifel „unklar“
+        wählen.
+      en: >-
+        Context can amplify the effect: distribution through advertising or reach, appearing as
+        a real person or authority, a call to action (money, elections, health, safety) or a
+        link to real events. When in doubt choose "unclear".
+    answers:
+      - { id: "yes", label: { de: Ja, en: "Yes" }, next: law-enforcement }
+      - { id: amplified, label: { de: "Ja, und der Kontext verstärkt die Wirkung", en: "Yes, and the context amplifies the effect" }, next: law-enforcement, flags: [context-amplified] }
+      - { id: "no", label: { de: "Nein, als nicht echt erkennbar", en: "No, recognisable as not authentic" }, outcome: no-obligation-recognisable }
+      - { id: unclear, label: { de: Unklar, en: Unclear }, next: law-enforcement }
+
+  - id: law-enforcement
+    critical: true
+    refs: ["Art. 50 Abs. 4 UAbs. 1 S. 2"]
+    question:
+      de: >-
+        Ist die Verwendung gesetzlich zur Aufdeckung, Verhütung, Ermittlung oder Verfolgung von
+        Straftaten zugelassen?
+      en: >-
+        Is the use authorised by law to detect, prevent, investigate or prosecute criminal
+        offences?
+    help:
+      de: Für Unternehmen in aller Regel „Nein“.
+      en: For companies, usually "No".
+    answers:
+      - { id: "no", label: { de: Nein, en: "No" }, next: artistic }
+      - { id: "yes", label: { de: Ja, en: "Yes" }, outcome: no-obligation-law-enforcement }
+      - { id: unclear, label: { de: Unklar, en: Unclear }, outcome: stop-clarify }
+
+  - id: artistic
+    refs: ["Art. 50 Abs. 4 UAbs. 1 S. 3"]
+    question:
+      de: >-
+        Ist der Inhalt Teil eines offensichtlich künstlerischen, kreativen, satirischen,
+        fiktionalen oder vergleichbaren Werks oder Programms?
+      en: >-
+        Is the content part of an evidently artistic, creative, satirical, fictional or
+        analogous work or programme?
+    help:
+      de: >-
+        Die Pflicht entfällt dann nicht, sie beschränkt sich auf eine Offenlegung in geeigneter
+        Weise, die die Darstellung oder den Genuss des Werks nicht beeinträchtigt. Werbung ist
+        in der Regel kein solches Werk.
+      en: >-
+        The obligation does not disappear; it is limited to disclosure in an appropriate manner
+        that does not hamper the display or enjoyment of the work. Advertising is usually not
+        such a work.
+    answers:
+      - { id: "yes", label: { de: "Ja, offensichtlich", en: "Yes, evidently" }, outcome: label-limited }
+      - { id: "no", label: { de: Nein, en: "No" }, next: already-disclosed }
+      - { id: unclear, label: { de: Unklar, en: Unclear }, next: already-disclosed }
+
+  - id: already-disclosed
+    refs: ["Art. 50 Abs. 4", "Art. 50 Abs. 5"]
+    question:
+      de: >-
+        Ist für das Publikum bereits klar und eindeutig erkennbar offengelegt, dass der Inhalt
+        KI-erzeugt oder KI-verändert ist?
+      en: >-
+        Has it already been disclosed to the audience, clearly and distinguishably, that the
+        content is AI-generated or AI-manipulated?
+    help:
+      de: >-
+        Ein Hinweis nur in Metadaten oder versteckt in einer Bildunterschrift reicht dafür in
+        der Regel nicht.
+      en: >-
+        A notice only in metadata or hidden in a caption is usually not enough.
+    answers:
+      - { id: "yes", label: { de: Ja, en: "Yes" }, outcome: obligation-met }
+      - { id: "no", label: { de: Nein, en: "No" }, outcome: label-required }
+      - { id: unclear, label: { de: Unklar, en: Unclear }, outcome: label-required }
+
+  - id: text-public
+    refs: ["Art. 50 Abs. 4 UAbs. 2"]
+    question:
+      de: >-
+        Wird der Text veröffentlicht, um die Öffentlichkeit über Angelegenheiten von
+        öffentlichem Interesse zu informieren?
+      en: >-
+        Is the text published with the purpose of informing the public on matters of public
+        interest?
+    help:
+      de: >-
+        Etwa Nachrichten, Berichte zu Politik, Gesundheit oder Sicherheit. Interne Texte,
+        individuelle Korrespondenz und übliche Produkttexte fallen in der Regel nicht darunter.
+      en: >-
+        For example news, reports on politics, health or safety. Internal texts, individual
+        correspondence and usual product texts are generally not covered.
+    answers:
+      - { id: "yes", label: { de: Ja, en: "Yes" }, next: editorial }
+      - { id: "no", label: { de: Nein, en: "No" }, outcome: no-obligation-text }
+      - { id: unclear, label: { de: Unklar, en: Unclear }, next: editorial }
+
+  - id: editorial
+    critical: true
+    refs: ["Art. 50 Abs. 4 UAbs. 2"]
+    question:
+      de: >-
+        Hat ein Mensch den Text geprüft oder redaktionell kontrolliert, und trägt eine Person
+        oder Organisation die redaktionelle Verantwortung für die Veröffentlichung?
+      en: >-
+        Has a person reviewed or editorially controlled the text, and does a natural or legal
+        person hold editorial responsibility for the publication?
+    answers:
+      - { id: "yes", label: { de: "Ja, beides", en: "Yes, both" }, outcome: no-obligation-editorial }
+      - { id: "no", label: { de: Nein, en: "No" }, outcome: label-required-text }
+      - { id: unclear, label: { de: Unklar, en: Unclear }, outcome: stop-clarify }
+
+outcomes:
+  - id: no-ai
+    type: no-obligation
+    title: { de: Keine Kennzeichnungspflicht, en: No labelling obligation }
+    text:
+      de: Ohne KI-Einsatz entsteht keine Pflicht nach Art. 50. Ergebnis dokumentieren.
+      en: Without the use of AI there is no obligation under Art. 50. Document the result.
+  - id: no-obligation-standard
+    type: no-obligation
+    title: { de: "Keine Offenlegungspflicht, nur Standardbearbeitung", en: "No disclosure obligation, standard editing only" }
+    text:
+      de: >-
+        Die KI unterstützt nur bei der Standardbearbeitung und verändert den Inhalt nicht
+        wesentlich. Markierungen des Tools nicht entfernen. Freiwillige Kennzeichnung prüfen.
+      en: >-
+        The AI only assists with standard editing and does not substantially alter the content.
+        Do not remove the tool's marking. Consider voluntary labelling.
+    links: [G3-06]
+  - id: no-obligation-abstract
+    type: no-obligation
+    title: { de: "Keine Offenlegungspflicht, fantasievolle Darstellung", en: "No disclosure obligation, imaginary depiction" }
+    text:
+      de: >-
+        Der Inhalt ähnelt nichts Wirklichem und ist damit kein Deepfake. Freiwillige
+        Kennzeichnung prüfen, besonders bei großer Reichweite.
+      en: >-
+        The content does not resemble anything real and is therefore not a deepfake. Consider
+        voluntary labelling, especially for content with wide reach.
+    links: [G3-06]
+  - id: no-obligation-recognisable
+    type: no-obligation
+    title: { de: "Keine Offenlegungspflicht, als nicht echt erkennbar", en: "No disclosure obligation, recognisable as not authentic" }
+    text:
+      de: >-
+        Das Publikum hält den Inhalt nicht für echt. Begründung dokumentieren, weil sich das mit
+        Kanal und Kontext ändern kann. Freiwillige Kennzeichnung prüfen.
+      en: >-
+        The audience does not take the content to be authentic. Document the reasoning, because
+        this can change with channel and context. Consider voluntary labelling.
+    links: [G3-06]
+  - id: no-obligation-law-enforcement
+    type: no-obligation
+    title: { de: Ausnahme für die Strafverfolgung, en: Law enforcement exception }
+    text:
+      de: Die Ausnahme gilt nur bei gesetzlicher Zulassung. Rechtsgrundlage dokumentieren.
+      en: The exception applies only where authorised by law. Document the legal basis.
+  - id: label-limited
+    type: obligation
+    title: { de: "Offenlegen, in einer für das Werk geeigneten Weise", en: "Disclose in a manner appropriate to the work" }
+    text:
+      de: >-
+        Für offensichtlich künstlerische, kreative, satirische oder fiktionale Werke bleibt die
+        Pflicht bestehen, beschränkt sich aber auf eine Offenlegung, die das Werk nicht
+        beeinträchtigt, etwa im Abspann, in der Beschreibung oder im Impressum.
+      en: >-
+        For evidently artistic, creative, satirical or fictional works the obligation remains,
+        but is limited to a disclosure that does not hamper the work, for example in the
+        credits, the description or the imprint.
+    links: [G3-06, G4-09, DAG-P6]
+  - id: obligation-met
+    type: obligation
+    title: { de: Pflicht besteht und ist mit dem Hinweis erfüllt, en: Obligation applies and is met by the notice }
+    text:
+      de: >-
+        Der Inhalt ist offenzulegen, und der vorhandene Hinweis leistet das. Hinweis
+        beibehalten und prüfen, ob er alle Ausgabewege übersteht.
+      en: >-
+        The content has to be disclosed, and the existing notice does this. Keep the notice and
+        check that it survives every output channel.
+    links: [G3-06, G4-09]
+  - id: label-required
+    type: obligation
+    title: { de: "Offenlegen, dass der Inhalt KI-erzeugt oder KI-verändert ist", en: "Disclose that the content is AI-generated or AI-manipulated" }
+    text:
+      de: >-
+        Der Inhalt kann als Deepfake gelten. Klar und eindeutig offenlegen, spätestens beim
+        ersten Kontakt mit dem Inhalt, und prüfen, ob der Hinweis alle Ausgabewege übersteht.
+      en: >-
+        The content can be a deepfake. Disclose clearly and distinguishably, at the latest at the
+        first exposure to the content, and check that the notice survives every output channel.
+    links: [G3-06, G4-09, DAG-P6]
+  - id: no-obligation-text
+    type: no-obligation
+    title: { de: Keine Offenlegungspflicht für diesen Text, en: No disclosure obligation for this text }
+    text:
+      de: >-
+        Der Text dient nicht der Information der Öffentlichkeit über Angelegenheiten von
+        öffentlichem Interesse. Freiwillige Kennzeichnung prüfen.
+      en: >-
+        The text is not meant to inform the public on matters of public interest. Consider
+        voluntary labelling.
+    links: [G3-06]
+  - id: no-obligation-editorial
+    type: no-obligation
+    title: { de: "Keine Offenlegungspflicht, redaktionelle Verantwortung", en: "No disclosure obligation, editorial responsibility" }
+    text:
+      de: >-
+        Ein Mensch hat den Text geprüft, und jemand trägt die redaktionelle Verantwortung.
+        Prüfung und Verantwortliche dokumentieren.
+      en: >-
+        A person has reviewed the text and someone holds editorial responsibility. Document the
+        review and who is responsible.
+    links: [G3-06]
+  - id: label-required-text
+    type: obligation
+    title: { de: "Offenlegen, dass der Text KI-erzeugt ist", en: "Disclose that the text is AI-generated" }
+    text:
+      de: >-
+        Ohne menschliche Prüfung und redaktionelle Verantwortung ist offenzulegen, dass der Text
+        künstlich erzeugt oder verändert wurde. Alternativ eine Prüfung mit redaktioneller
+        Verantwortung einführen.
+      en: >-
+        Without human review and editorial responsibility, it has to be disclosed that the text
+        was artificially generated or manipulated. Alternatively, introduce a review with
+        editorial responsibility.
+    links: [G3-06, G4-09, DAG-P6]
+  - id: stop-clarify
+    type: stop
+    title: { de: "Stopp: klären, bevor veröffentlicht wird", en: "Stop: clarify before publishing" }
+    text:
+      de: >-
+        Eine kritische Frage ist unklar. Vor der Veröffentlichung klären lassen. Bis dahin
+        vorsorglich offenlegen.
+      en: >-
+        A critical question is unclear. Have it clarified before publishing. Until then,
+        disclose as a precaution.

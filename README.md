@@ -30,11 +30,12 @@ show conformity with any law or standard.
 Requirements come from outside: laws, sector rules, standards. An AI policy turns them into
 rules, and operations turn the rules into tasks. lawful-good refers to the requirements and
 covers the policy, but its focus is operations: what to do with a tool, a use case or an
-agent today. How requirements are derived is explained in DECAID's first white paper.
+agent today. How requirements are derived is explained in DECAID's [first white paper](https://www.decaid.ai/downloads/ki-governance-whitepaper).
+AI literacy carries everything; it is not part of this repository.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/einordnung-en-dark@2x.png">
-  <img src="assets/einordnung-en-light@2x.png" width="100%" alt="Where lawful-good fits: external requirements (EU AI Act, GDPR, IT security law, copyright, works council law, standards) are turned into rules (AI policy, roles), which are turned into operational tasks: AI inventory and tool approval (planned), EU AI Act triage, agent levels and controls, assessment gates G0 to G5, labelling (planned). Triggers keep every case current; a person decides at every gate.">
+  <img src="assets/einordnung-en-light@2x.png" width="100%" alt="Where lawful-good fits: external requirements (EU AI Act, GDPR, IT security law, copyright, works council law, standards) are turned into rules (AI policy, roles), which are turned into operational tasks: AI inventory and tool approval (planned), EU AI Act triage, agent levels and controls, assessment gates G0 to G5, labelling. Triggers keep every case current; a person decides at every gate. Foundation: AI literacy and existing rules.">
 </picture>
 
 ## What's inside
@@ -42,6 +43,7 @@ agent today. How requirements are derived is explained in DECAID's first white p
 | Content | Question it answers | Format |
 |---|---|---|
 | **EU AI Act triage** | Does the AI Act apply, in which role, and does the case need legal review? Ends with a record for the AI register and a list of other law to check in parallel | Decision tree, YAML (DE/EN) |
+| **Labelling** | Do we have to disclose that an image, video, audio or text is AI-generated, and how? Covers deepfakes, artistic works and texts on matters of public interest | Decision tree, YAML (DE/EN) |
 | **AI policy template** | What do we commit to? Every rule links to the controls and check items | Markdown (German) |
 | **Agentic Governance Framework** | How do agents enforce it? 8 clearance levels, 7 architectural controls, 6 supplementary practices | YAML (DE/EN) |
 | **AI system assessment catalog** | Does it work? 36 check items in six gates with maturity criteria, evidence and reassessment triggers, plus a module for generated content | YAML (DE/EN) |
@@ -95,6 +97,7 @@ AGENTS.md                 How agents should use this repository
 ```bash
 pip install -r requirements.txt
 python tools/lg.py triage --lang en   # walk through the triage in the terminal
+python tools/lg.py triage --tree eu-ai-act-labelling --lang en   # labelling
 python tools/lg.py validate           # schema and reference checks
 python tools/lg.py build              # writes dist/lawful-good.json
 ```
@@ -112,7 +115,6 @@ items per gate and reassessment triggers on request. The script needs Python 3 a
 
 - **AI inventory and tool approval**: criteria and a decision tree for approving AI tools and
   platforms, with an entry in the AI inventory (next release)
-- **Labelling**: a decision tree for when and how to label AI-generated content (next release)
 - **More modules** for the assessment catalog, e.g. third-country transfers, copyright and
   licences, employees and co-determination, own development and training
 - **Example governance agent**: takes in a use case from e-mail or a ticket, runs it through
@@ -167,12 +169,13 @@ keine Konformität mit Gesetzen oder Normen nach.
 
 Einordnung: Anforderungen kommen von außen, die Richtlinie macht daraus Regeln, der Betrieb
 macht daraus Aufgaben. lawful-good verweist auf die Anforderungen und deckt die Richtlinie ab,
-der Schwerpunkt liegt aber im Betrieb. Wie man Anforderungen herleitet, beschreibt das erste
-Whitepaper von DECAID.
+der Schwerpunkt liegt aber im Betrieb. Wie man Anforderungen herleitet, beschreibt das
+[erste Whitepaper von DECAID](https://www.decaid.ai/downloads/ki-governance-whitepaper). Das Fundament ist KI-Kompetenz; sie ist nicht Teil des
+Repositorys.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/einordnung-de-dark@2x.png">
-  <img src="assets/einordnung-de-light@2x.png" width="100%" alt="Wo lawful-good ansetzt: Anforderungen von außen (EU AI Act, DSGVO, IT-Sicherheitsrecht, Urheberrecht, Betriebsverfassung, Normen) werden zu Regeln (KI-Richtlinie, Rollen) und daraus zu operativen Aufgaben: KI-Inventar und Toolfreigabe (geplant), Vorprüfung EU AI Act, Level und Kontrollen für Agenten, Prüfkatalog G0 bis G5, Kennzeichnung (geplant). Trigger halten jeden Fall aktuell, an jedem Gate entscheidet ein Mensch.">
+  <img src="assets/einordnung-de-light@2x.png" width="100%" alt="Wo lawful-good ansetzt: Anforderungen von außen (EU AI Act, DSGVO, IT-Sicherheitsrecht, Urheberrecht, Betriebsverfassung, Normen) werden zu Regeln (KI-Richtlinie, Rollen) und daraus zu operativen Aufgaben: KI-Inventar und Toolfreigabe (geplant), Vorprüfung EU AI Act, Level und Kontrollen für Agenten, Prüfkatalog G0 bis G5, Kennzeichnung. Trigger halten jeden Fall aktuell, an jedem Gate entscheidet ein Mensch. Fundament: KI-Kompetenz und bestehende Regelwerke.">
 </picture>
 
 Inhalt:
@@ -182,6 +185,9 @@ Inhalt:
   Verbotsverdacht, möglichem Hochrisiko oder Unklarheit: Stopp und rechtliche Prüfung. Am
   Ende stehen ein Protokoll für das KI-Register und die Rechtsgebiete, die parallel zu
   prüfen sind
+- **Kennzeichnung**: Entscheidungsbaum, ob und wie KI-erzeugte Bilder, Videos, Töne und
+  Texte offenzulegen sind, mit Deepfakes, künstlerischen Werken und Texten von öffentlichem
+  Interesse
 - **Vorlage für eine KI-Richtlinie**, jede Regel verknüpft mit Controls und Prüfpunkten
 - **Agentic Governance Framework**: 8 Level, 7 Kontrollen, 6 ergänzende Praktiken für Agenten
 - **Prüfkatalog zur KI-Systemprüfung**: 36 Prüfpunkte in sechs Gates mit Reifegraden,
@@ -192,7 +198,7 @@ Inhalt:
   <img src="assets/schaubild-de-light@2x.png" width="100%" alt="So läuft ein Use Case durch lawful-good: Use Case, Vorprüfung (bei Verbotsverdacht, Hochrisiko oder Unklarheit Stopp und rechtliche Prüfung), Prüfkatalog mit Gates G0 bis G5, ein Mensch entscheidet, Trigger halten den Fall aktuell. Fundament: Richtlinie, Agentic Framework, Prüfkatalog.">
 </picture>
 
-Ausprobieren: `python tools/lg.py triage`
+Ausprobieren: `python tools/lg.py triage`, für die Kennzeichnung `python tools/lg.py triage --tree eu-ai-act-labelling`
 
 Beispiel: Der [Beispielfall](examples/kundenservice-agent.md) führt einen fiktiven Agenten für
 Kundenmails durch alle fünf Schritte, von der Vorprüfung bis zu den Triggern.

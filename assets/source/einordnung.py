@@ -29,11 +29,11 @@ TXT = {
  "de": dict(
    title="Wo lawful-good ansetzt",
    lead="Von den Anforderungen bis zum Alltag. Der Schwerpunkt liegt im Betrieb.",
-   repo="im Repo", planned="geplant",
+   repo="im Repo", planned="geplant", outside="nicht im Repo",
    l1="Von außen", l1q="Was gilt für uns?",
    l1t=["EU AI Act · DSGVO · IT-Sicherheitsrecht · Urheberrecht · Betriebsverfassung",
         "Kunden- und Branchenanforderungen · Normen und Rahmenwerke, z. B. ISO/IEC 42001, NIST AI RMF"],
-   l1n="Herleitung im Whitepaper 1 · lawful-good verweist darauf, legt es nicht aus",
+   l1n="Herleitung im Whitepaper 1 auf decaid.ai · lawful-good verweist darauf, legt es nicht aus",
    a1="daraus werden Regeln",
    l2="Strategisch", l2q="Wozu verpflichten wir uns?",
    l2m=[("KI-Richtlinie", "Grundsätze, Schutzklassen, Freigabewege", "repo"),
@@ -44,18 +44,20 @@ TXT = {
         ("Darf der Use Case so?", "Vorprüfung EU AI Act", "repo"),
         ("Was dürfen Agenten?", "8 Level, 7 Kontrollen", "repo"),
         ("Wirkt es?", "Prüfkatalog G0 bis G5", "repo"),
-        ("Was sehen Betroffene?", "Kennzeichnung", "planned")],
+        ("Was sehen Betroffene?", "Kennzeichnung", "repo")],
    l3b=("Bleibt es so?", "Trigger halten jeden Fall aktuell. An jedem Gate entscheidet ein Mensch.", "repo"),
-   base="Fundament: bestehende Regeln zu Datenschutz, Informationssicherheit, Daten und Betriebsvereinbarungen",
+   base_l="Fundament", base_q="Was trägt alles?",
+   base=[("KI-Kompetenz", "Bildung und Fähigkeiten ausbauen (Art. 4)", "outside"),
+         ("Bestehende Regelwerke", "Datenschutz, IT-Sicherheit, Betriebsvereinbarungen", "outside")],
    foot="Orientierung, keine Rechtsberatung · lawful-good by DECAID, CC BY 4.0"),
  "en": dict(
    title="Where lawful-good fits",
    lead="From requirements to daily work. The focus is on operations.",
-   repo="in the repo", planned="planned",
+   repo="in the repo", planned="planned", outside="not in the repo",
    l1="External", l1q="What applies to us?",
    l1t=["EU AI Act · GDPR · IT security law · copyright · works council law",
         "Customer and sector requirements · standards and frameworks, e.g. ISO/IEC 42001, NIST AI RMF"],
-   l1n="Derived in white paper 1 · lawful-good refers to them, it does not interpret them",
+   l1n="Derived in white paper 1 on decaid.ai · lawful-good refers to them, it does not interpret them",
    a1="turned into rules",
    l2="Strategic", l2q="What do we commit to?",
    l2m=[("AI policy", "Principles, protection classes, approval paths", "repo"),
@@ -66,20 +68,25 @@ TXT = {
         ("Is the use case allowed?", "EU AI Act triage", "repo"),
         ("What may agents do?", "8 levels, 7 controls", "repo"),
         ("Does it work?", "Assessment gates G0 to G5", "repo"),
-        ("What do people see?", "Labelling", "planned")],
+        ("What do people see?", "Labelling", "repo")],
    l3b=("Does it stay that way?", "Triggers keep every case up to date. A person decides at every gate.", "repo"),
-   base="Foundation: existing rules for data protection, information security, data and works agreements",
+   base_l="Foundation", base_q="What carries it all?",
+   base=[("AI literacy", "Build knowledge and skills (Art. 4)", "outside"),
+         ("Existing rules", "Data protection, IT security, works agreements", "outside")],
    foot="Orientation, not legal advice · lawful-good by DECAID, CC BY 4.0"),
 }
 
 def esc(s): return s.replace("&", "&amp;")
 
 def chip(x, y, status, T, C):
-    label = T["repo"] if status == "repo" else T["planned"]
+    label = {"repo": T["repo"], "planned": T["planned"], "outside": T["outside"]}[status]
     w = 14 + len(label) * 9.6
     if status == "repo":
         return (f'<rect x="{x}" y="{y}" width="{w:.0f}" height="28" rx="14" fill="{C["fill"]}"/>'
                 f'<text x="{x+w/2:.0f}" y="{y+19}" text-anchor="middle" font-weight="700" font-size="15" fill="{C["on"]}">{label}</text>\n')
+    if status == "outside":
+        return (f'<rect x="{x}" y="{y}" width="{w:.0f}" height="28" rx="14" fill="none" stroke="{C["mute"]}" stroke-width="1.5"/>'
+                f'<text x="{x+w/2:.0f}" y="{y+19}" text-anchor="middle" font-weight="700" font-size="15" fill="{C["mute"]}">{label}</text>\n')
     return (f'<rect x="{x}" y="{y}" width="{w:.0f}" height="28" rx="14" fill="none" stroke="{C["accent"]}" stroke-width="1.5" stroke-dasharray="4 4"/>'
             f'<text x="{x+w/2:.0f}" y="{y+19}" text-anchor="middle" font-weight="700" font-size="15" fill="{C["accent"]}">{label}</text>\n')
 
@@ -93,7 +100,7 @@ def down(x, y1, y2, label, C):
 
 def diagram(lang, th):
     T, C = TXT[lang], THEME[th]
-    W, H, X0, IW = 1600, 1230, 80, 1440
+    W, H, X0, IW = 1600, 1300, 80, 1440
     s = [f'<!-- decaid-profil: web -->\n<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
          f'role="img" aria-label="{T["title"]}"><title>{T["title"]}</title>'
          f'<style>{FONTCSS}text{{font-family:Satoshi,sans-serif;}}</style>\n'
@@ -169,10 +176,17 @@ def diagram(lang, th):
     s.append(f'<text x="{X0+96}" y="{by+36}" font-weight="700" font-size="22" fill="{C["on"]}">{q}</text>')
     s.append(f'<text x="{X0+96}" y="{by+64}" font-weight="500" font-size="19" fill="{C["on"]}">{d}</text>\n')
 
-    # Fundament
-    fy = y3 + h3 + 24
-    s.append(f'<rect x="{X0}" y="{fy}" width="{IW}" height="58" rx="14" fill="{C["card"]}" stroke="{C["line"]}" stroke-opacity="{C["op"]}"/>'
-             f'<text x="{X0+28}" y="{fy+37}" font-weight="500" font-size="18" fill="{C["sub"]}">{T["base"]}</text>\n')
+    # Fundament: KI-Kompetenz und bestehende Regelwerke
+    fy, fh = y3 + h3 + 24, 130
+    s.append(f'<rect x="{X0}" y="{fy}" width="{IW}" height="{fh}" rx="18" fill="{C["card"]}" stroke="{C["line"]}" stroke-opacity="{C["op"]}"/>\n')
+    s.append(band_label(fy, T["base_l"], T["base_q"]))
+    bw = (IW - LW - 20 - 24 - 24) / 2
+    for i, (t, d, st) in enumerate(T["base"]):
+        x = X0 + LW + 20 + i*(bw + 24)
+        s.append(f'<rect x="{x:.0f}" y="{fy+20}" width="{bw:.0f}" height="{fh-40}" rx="14" fill="{C["bg"]}"/>')
+        s.append(f'<text x="{x+22:.0f}" y="{fy+58}" font-weight="700" font-size="22" fill="{C["accent"] if i == 0 else C["text"]}">{t}</text>')
+        s.append(f'<text x="{x+22:.0f}" y="{fy+88}" font-weight="500" font-size="17" fill="{C["sub"]}">{d}</text>\n')
+        s.append(chip(x + bw - 22 - (14 + len(T["outside"]) * 9.6), fy+36, st, T, C))
     s.append(f'<text x="{X0}" y="{H-30}" font-weight="500" font-size="16" fill="{C["mute"]}">{T["foot"]}</text>\n')
     s.append('</svg>\n')
     (OUT/f"einordnung-{lang}-{th}.svg").write_text("".join(s), "utf-8")

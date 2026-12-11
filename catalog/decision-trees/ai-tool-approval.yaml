@@ -45,6 +45,33 @@ principles:
     en: Every approval is recorded as an entry in the AI inventory, with an owner and the date of the next review.
   - de: Werkzeuge, die das Verhalten von Beschäftigten erfassen, berühren die Mitbestimmung. Den Betriebsrat früh einbeziehen, wo es einen gibt.
     en: Tools that record the behaviour of employees touch on co-determination. Involve the works council early where there is one.
+  - de: >-
+      Vor der Freigabe darf ein Tool nur als Pilot erprobt werden: angemeldet, befristet, mit
+      öffentlichen oder synthetischen Daten. Bei einem Vorfall oder Nutzung außerhalb des Zwecks
+      endet der Pilot sofort.
+    en: >-
+      Before approval a tool may only be trialled as a pilot: registered, time-limited, with public
+      or synthetic data. An incident or use outside the purpose ends the pilot immediately.
+  - de: >-
+      Ob das Tool technisch taugt (Stabilität, Bedienbarkeit, Integration, Kosten), ist eine eigene
+      Frage. Sie entscheidet über den Nutzen, nicht über das Risiko, und ist nicht Teil dieses Baums.
+    en: >-
+      Whether the tool is technically fit (stability, usability, integration, cost) is a separate
+      question. It decides the benefit, not the risk, and is not part of this tree.
+  - de: >-
+      Wer freigibt, richtet sich nach dem Ergebnis und den Rollen der KI-Richtlinie: Standardfälle
+      die KI-Governance-Verantwortung, bei personenbezogenen Daten gemeinsam mit dem Datenschutz,
+      Auflagen mit erhöhtem Risiko die Geschäftsleitung.
+    en: >-
+      Who approves depends on the outcome and the roles in the AI policy: standard cases the AI
+      governance owner, with personal data together with data protection, conditions with
+      elevated risk the management.
+  - de: >-
+      Neu geprüft wird bei einem neuen Zweck, einer neuen Integration, einem Wechsel von Tarif,
+      Anbieter oder Modell und nach einem Vorfall.
+    en: >-
+      The tool is reviewed again for a new purpose, a new integration, a change of plan, provider
+      or model, and after an incident.
 
 start: purpose
 
@@ -64,6 +91,9 @@ record:
       required: true
       label: { de: Zweck und Nutzergruppen, en: Purpose and user groups }
       links: [G1-01]
+    - id: integrations
+      required: true
+      label: { de: "Aktive Integrationen mit Zweck, Umfang und Datum der Aktivierung oder Deaktivierung", en: "Active integrations with purpose, scope and date of activation or deactivation" }
     - id: data-class
       required: true
       label: { de: Höchste freigegebene Datenklasse, en: Highest approved data class }
@@ -136,7 +166,7 @@ flags:
     text:
       de: Das Tool kann selbstständig handeln. Jeden Agenten vor dem Einsatz durch die Vorprüfung führen und ein Level nach dem Agentic Governance Framework zuweisen.
       en: The tool can act on its own. Run every agent through the triage before use and assign a level under the Agentic Governance Framework.
-    links: [decaid.agentic-governance.levels, DAG-C1, DAG-P4, DAG-P5]
+    links: [DAG-C1, DAG-P4, DAG-P5]
   - id: generated-content
     text:
       de: Das Tool erzeugt Bilder, Videos, Ton oder Texte. Für Veröffentlichungen den Entscheidungsbaum zur Kennzeichnung anwenden.
@@ -149,6 +179,16 @@ flags:
       en: The tool records behaviour or inputs of employees. Inform employees and, where there is one, involve the works council.
     refs: ["BetrVG § 87 Abs. 1 Nr. 6", "DSGVO Art. 13"]
     links: [G1-04, G2-07]
+  - id: external-impact
+    text:
+      de: >-
+        Ergebnisse wirken nach außen. Freigabe der Inhalte durch einen Menschen festlegen und
+        prüfen, ob Nutzer erkennen müssen, dass sie mit KI interagieren.
+      en: >-
+        Results have an external effect. Define human approval of the content and check whether
+        users must be able to tell that they are interacting with AI.
+    refs: ["Art. 50"]
+    links: [DAG-C5, DAG-P6]
   - id: ai-literacy
     text:
       de: "Nutzer vor dem Start befähigen: was das Tool kann, was nicht und welche Daten hinein dürfen."
@@ -172,9 +212,35 @@ nodes:
         A purpose in one sentence and the user groups, such as "drafting marketing copy, 12
         employees in marketing". "Trying it out in general" is not a purpose.
     answers:
-      - { id: "yes", label: { de: Ja, en: "Yes" }, next: data-class, flags: [ai-literacy] }
+      - { id: "yes", label: { de: Ja, en: "Yes" }, next: context, flags: [ai-literacy] }
       - { id: "no", label: { de: Nein, en: "No" }, outcome: clarify-purpose }
       - { id: unclear, label: { de: Unklar, en: Unclear }, outcome: clarify-purpose }
+
+  - id: context
+    critical: true
+    refs: ["Art. 5", "Art. 6", "Anhang III / Annex III"]
+    question:
+      de: Wofür werden die Ergebnisse des Tools verwendet?
+      en: What are the tool's results used for?
+    help:
+      de: >-
+        Maßgeblich ist die folgenreichste geplante Nutzung. Bewertungen oder Entscheidungen über
+        Menschen sind etwa Bewerberauswahl, Leistungsbeurteilung oder Bonität.
+      en: >-
+        What counts is the most consequential planned use. Evaluations or decisions about people
+        include candidate selection, performance reviews or creditworthiness.
+    answers:
+      - id: internal
+        label: { de: "Interne Arbeit, ein Mensch prüft das Ergebnis vor der Verwendung", en: "Internal work, a person reviews the result before use" }
+        next: data-class
+      - id: external
+        label: { de: "Nach außen, etwa Kundenkommunikation oder Veröffentlichung", en: "External, such as customer communication or publication" }
+        next: data-class
+        flags: [external-impact]
+      - id: people
+        label: { de: "Bewertungen oder Entscheidungen über Menschen, auch Überwachung von Beschäftigten", en: "Evaluations or decisions about people, including monitoring of employees" }
+        outcome: stop-triage
+      - { id: unclear, label: { de: Unklar, en: Unclear }, outcome: stop-clarify }
 
   - id: data-class
     critical: true
@@ -216,8 +282,12 @@ nodes:
         Is there a contractual basis for business use and, for personal data, a data processing
         agreement with a list of sub-processors?
     help:
-      de: Private Konten und Verbrauchertarife erfüllen das in der Regel nicht.
-      en: Personal accounts and consumer plans usually do not meet this.
+      de: >-
+        Private Konten und Verbrauchertarife erfüllen das in der Regel nicht. Mitprüfen: wie lange
+        der Anbieter Daten aufbewahrt und ob sie verschlüsselt übertragen und gespeichert werden.
+      en: >-
+        Personal accounts and consumer plans usually do not meet this. Check too: how long the
+        provider retains data and whether it is encrypted in transit and at rest.
     answers:
       - { id: "yes", label: { de: Ja, en: "Yes" }, next: training }
       - { id: "no", label: { de: Nein, en: "No" }, outcome: restricted-public }
@@ -229,6 +299,12 @@ nodes:
     question:
       de: Ist vertraglich oder per Einstellung ausgeschlossen, dass der Anbieter Eingaben und Ausgaben zum Training nutzt?
       en: Is it excluded by contract or by setting that the provider uses inputs and outputs for training?
+    help:
+      de: >-
+        Auch Lizenzen an Nutzerinhalten in den Nutzungsbedingungen zählen, ebenso hochgeladene
+        Stimmen und Bilder.
+      en: >-
+        Licences to user content in the terms of use count too, as do uploaded voices and images.
     answers:
       - { id: "yes", label: { de: Ja, en: "Yes" }, next: location }
       - id: "no"
@@ -410,9 +486,26 @@ outcomes:
         For special categories of personal data or trade secrets this tree is not enough. The
         data protection officer and information security review the case individually.
     links: [G2-02, G2-07]
+  - id: stop-triage
+    type: stop
+    title: { de: "Stopp: erst die Vorprüfung nach EU AI Act", en: "Stop: run the EU AI Act triage first" }
+    text:
+      de: >-
+        Bewertungen oder Entscheidungen über Menschen und die Überwachung von Beschäftigten können
+        verboten oder hochriskant sein. Den Anwendungsfall zuerst durch die Vorprüfung führen; bei
+        Hochrisiko ist eine Prüfung im Einzelfall nötig, die dieser Baum nicht leistet.
+      en: >-
+        Evaluations or decisions about people and monitoring of employees can be prohibited or
+        high-risk. Run the use case through the triage first; high-risk needs an individual review
+        that this tree does not provide.
+    links: [G1-04]
   - id: stop-clarify
     type: stop
     title: { de: "Stopp: klären, bevor freigegeben wird", en: "Stop: clarify before approval" }
     text:
-      de: Eine kritische Frage ist unklar. Beim Anbieter oder intern klären und belegen, dann erneut prüfen.
-      en: A critical question is unclear. Clarify and evidence it with the provider or internally, then review again.
+      de: >-
+        Eine kritische Frage ist unklar. Beim Anbieter oder intern klären und belegen, dann erneut
+        prüfen. Bis dahin höchstens als Pilot mit öffentlichen oder synthetischen Daten.
+      en: >-
+        A critical question is unclear. Clarify and evidence it with the provider or internally,
+        then review again. Until then, at most a pilot with public or synthetic data.

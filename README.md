@@ -35,7 +35,7 @@ AI literacy carries everything; it is not part of this repository.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/einordnung-en-dark@2x.png">
-  <img src="assets/einordnung-en-light@2x.png" width="100%" alt="Where lawful-good fits: external requirements (EU AI Act, GDPR, IT security law, copyright, works council law, standards) are turned into rules (AI policy, roles), which are turned into operational tasks: AI inventory and tool approval (planned), EU AI Act triage, agent levels and controls, assessment gates G0 to G5, labelling. Triggers keep every case current; a person decides at every gate. Foundation: AI literacy and existing rules.">
+  <img src="assets/einordnung-en-light@2x.png" width="100%" alt="Where lawful-good fits: external requirements (EU AI Act, GDPR, IT security law, copyright, works council law, standards) are turned into rules (AI policy, roles), which are turned into operational tasks: AI inventory and tool approval, EU AI Act triage, agent levels and controls, assessment gates G0 to G5, labelling. Triggers keep every case current; a person decides at every gate. Foundation: AI literacy and existing rules.">
 </picture>
 
 ## What's inside
@@ -43,6 +43,7 @@ AI literacy carries everything; it is not part of this repository.
 | Content | Question it answers | Format |
 |---|---|---|
 | **EU AI Act triage** | Does the AI Act apply, in which role, and does the case need legal review? Ends with a record for the AI register and a list of other law to check in parallel | Decision tree, YAML (DE/EN) |
+| **AI tool approval and AI inventory** | Can we approve this AI tool, for which purpose and data, and under which conditions? The record is the entry in the AI inventory | Decision tree, YAML (DE/EN) |
 | **Labelling** | Do we have to disclose that an image, video, audio or text is AI-generated, and how? Covers deepfakes, artistic works and texts on matters of public interest | Decision tree, YAML (DE/EN) |
 | **AI policy template** | What do we commit to? Every rule links to the controls and check items | Markdown (German) |
 | **Agentic Governance Framework** | How do agents enforce it? 8 clearance levels, 7 architectural controls, 6 supplementary practices | YAML (DE/EN) |
@@ -98,6 +99,7 @@ AGENTS.md                 How agents should use this repository
 pip install -r requirements.txt
 python tools/lg.py triage --lang en   # walk through the triage in the terminal
 python tools/lg.py triage --tree eu-ai-act-labelling --lang en   # labelling
+python tools/lg.py triage --tree ai-tool-approval --lang en     # AI tool approval
 python tools/lg.py validate           # schema and reference checks
 python tools/lg.py build              # writes dist/lawful-good.json
 ```
@@ -113,8 +115,6 @@ items per gate and reassessment triggers on request. The script needs Python 3 a
 
 ## Roadmap
 
-- **AI inventory and tool approval**: criteria and a decision tree for approving AI tools and
-  platforms, with an entry in the AI inventory (next release)
 - **More modules** for the assessment catalog, e.g. third-country transfers, copyright and
   licences, employees and co-determination, own development and training
 - **Example governance agent**: takes in a use case from e-mail or a ticket, runs it through
@@ -175,7 +175,7 @@ Repositorys.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/einordnung-de-dark@2x.png">
-  <img src="assets/einordnung-de-light@2x.png" width="100%" alt="Wo lawful-good ansetzt: Anforderungen von außen (EU AI Act, DSGVO, IT-Sicherheitsrecht, Urheberrecht, Betriebsverfassung, Normen) werden zu Regeln (KI-Richtlinie, Rollen) und daraus zu operativen Aufgaben: KI-Inventar und Toolfreigabe (geplant), Vorprüfung EU AI Act, Level und Kontrollen für Agenten, Prüfkatalog G0 bis G5, Kennzeichnung. Trigger halten jeden Fall aktuell, an jedem Gate entscheidet ein Mensch. Fundament: KI-Kompetenz und bestehende Regelwerke.">
+  <img src="assets/einordnung-de-light@2x.png" width="100%" alt="Wo lawful-good ansetzt: Anforderungen von außen (EU AI Act, DSGVO, IT-Sicherheitsrecht, Urheberrecht, Betriebsverfassung, Normen) werden zu Regeln (KI-Richtlinie, Rollen) und daraus zu operativen Aufgaben: KI-Inventar und Toolfreigabe, Vorprüfung EU AI Act, Level und Kontrollen für Agenten, Prüfkatalog G0 bis G5, Kennzeichnung. Trigger halten jeden Fall aktuell, an jedem Gate entscheidet ein Mensch. Fundament: KI-Kompetenz und bestehende Regelwerke.">
 </picture>
 
 Inhalt:
@@ -185,6 +185,9 @@ Inhalt:
   Verbotsverdacht, möglichem Hochrisiko oder Unklarheit: Stopp und rechtliche Prüfung. Am
   Ende stehen ein Protokoll für das KI-Register und die Rechtsgebiete, die parallel zu
   prüfen sind
+- **Toolfreigabe und KI-Inventar**: Entscheidungsbaum, ob ein KI-Tool für welchen Zweck, welche
+  Daten und unter welchen Auflagen freigegeben werden kann. Das Protokoll ist der Eintrag im
+  KI-Inventar
 - **Kennzeichnung**: Entscheidungsbaum, ob und wie KI-erzeugte Bilder, Videos, Töne und
   Texte offenzulegen sind, mit Deepfakes, künstlerischen Werken und Texten von öffentlichem
   Interesse
@@ -198,7 +201,7 @@ Inhalt:
   <img src="assets/schaubild-de-light@2x.png" width="100%" alt="So läuft ein Use Case durch lawful-good: Use Case, Vorprüfung (bei Verbotsverdacht, Hochrisiko oder Unklarheit Stopp und rechtliche Prüfung), Prüfkatalog mit Gates G0 bis G5, ein Mensch entscheidet, Trigger halten den Fall aktuell. Fundament: Richtlinie, Agentic Framework, Prüfkatalog.">
 </picture>
 
-Ausprobieren: `python tools/lg.py triage`, für die Kennzeichnung `python tools/lg.py triage --tree eu-ai-act-labelling`
+Ausprobieren: `python tools/lg.py triage`, für die Kennzeichnung `--tree eu-ai-act-labelling`, für die Toolfreigabe `--tree ai-tool-approval`
 
 Beispiel: Der [Beispielfall](examples/kundenservice-agent.md) führt einen fiktiven Agenten für
 Kundenmails durch alle fünf Schritte, von der Vorprüfung bis zu den Triggern.

@@ -32,6 +32,14 @@ same way, once per kind of content. `outcome.type` is `obligation` (disclose as 
 `no-obligation` (document the reasoning) or `stop` (clarify before publishing; disclose as a
 precaution until then). Prefill its `record` as for the triage.
 
+## Tool approval and AI inventory
+
+Before an AI tool or platform is used, walk `decaid.ai-tool-approval`. `outcome.type` is
+`approved`, `approved-with-conditions` (keep every condition with owner and deadline),
+`restricted` (public data only), `rejected` (not yet) or `stop` (clarify first). The
+`record` is the tool's entry in the AI inventory. Never assess or rank specific products
+beyond what the user's evidence shows.
+
 ## Data model
 
 - `frameworks[].levels[]` – clearance levels with `capabilities` (upper bound of what an

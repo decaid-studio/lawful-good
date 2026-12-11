@@ -47,6 +47,7 @@ All content comes from one script. It prints JSON in one language. Run it from t
 ```bash
 python scripts/lawful_good.py triage [node=answer ...]
 python scripts/lawful_good.py labelling [node=answer ...]
+python scripts/lawful_good.py tool-approval [node=answer ...]
 python scripts/lawful_good.py levels
 python scripts/lawful_good.py controls <level-id>
 python scripts/lawful_good.py gate <gate-id> [--module <module-id>]
@@ -79,6 +80,10 @@ part you need.
 Labelling: when the case involves generated images, video, audio or text, run `labelling` the
 same way, once per kind of content. Outcome types are `obligation` (disclose, as the outcome
 says), `no-obligation` (document the reasoning) and `stop` (have it clarified before publishing).
+
+Tool approval: before an AI tool or platform is used, run `tool-approval` the same way. Outcome
+types are `approved`, `approved-with-conditions`, `restricted` (public data only), `rejected` and
+`stop`. The record is the entry in the AI inventory; leave `approved-by` empty.
 
 Check items after `continue`: run `gate G0`, then the following gates one at a time. For each item
 report what you found against the `criteria` (`basic`, `advanced`, `high`) and which `evidence` you

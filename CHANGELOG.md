@@ -16,6 +16,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- AI tool approval and AI inventory decision tree (DE/EN): purpose, data class, contract,
+  training opt-out, data location, administration, autonomy, generated content, monitoring of
+  staff. The record is the inventory entry. Tool-neutral, no product assessments. Run with
+  `python tools/lg.py triage --tree ai-tool-approval` or the skill's `tool-approval` command.
 - Labelling decision tree (DE/EN) for AI-generated images, video, audio and text: standard
   editing, deepfakes, artistic works, texts on matters of public interest, with a record and
   parallel checks. Run with `python tools/lg.py triage --tree eu-ai-act-labelling` or the

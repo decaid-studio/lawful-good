@@ -114,7 +114,7 @@
         "type": "object",
         "properties": {
           "id": { "$ref": "common.schema.json#/$defs/id" },
-          "type": { "enum": ["stop", "out-of-scope", "continue", "obligation", "no-obligation"], "description": "stop, out-of-scope and continue for the triage; obligation and no-obligation for trees that answer whether a duty applies." },
+          "type": { "enum": ["stop", "out-of-scope", "continue", "obligation", "no-obligation", "approved", "approved-with-conditions", "restricted", "rejected"], "description": "stop, out-of-scope and continue for the triage; obligation and no-obligation for trees that answer whether a duty applies; approved, approved-with-conditions, restricted and rejected for approval trees." },
           "title": { "$ref": "common.schema.json#/$defs/i18n" },
           "text": { "$ref": "common.schema.json#/$defs/i18n" },
           "links": { "type": "array", "items": { "type": "string" } }

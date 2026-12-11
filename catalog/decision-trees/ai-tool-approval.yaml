@@ -1,0 +1,418 @@
+# AI tool approval and AI inventory – decision tree
+# Content license: CC BY 4.0 (see LICENSE-CONTENT). © DECAID Group GmbH.
+# Checks whether an organisation can approve an AI tool or platform for use by its staff,
+# for which data and under which conditions. The record is the entry in the AI inventory.
+# Not a legal assessment. German is the original; English is a machine-assisted translation.
+
+schema_version: "0.1"
+kind: decision-tree
+id: decaid.ai-tool-approval
+title:
+  de: Freigabe von KI-Tools und KI-Inventar
+  en: AI tool approval and AI inventory
+version: 0.1.0
+publisher: DECAID Group GmbH
+license: CC-BY-4.0
+law_version: Regulation (EU) 2024/1689, consolidated version 02024R1689-20260727; Regulation (EU) 2016/679
+verification:
+  status: unverified
+  date: 2026-12-11
+  note: >-
+    First version, based on DECAID's tool approval practice in client projects. Criteria are
+    deliberately tool-neutral: the tree contains no assessment of specific products.
+translation_status: machine-assisted-review-needed
+
+disclaimer:
+  de: >-
+    Dieser Entscheidungsbaum strukturiert die Freigabe eines KI-Tools. Er bewertet keine
+    konkreten Produkte, ist keine Rechtsberatung und ersetzt weder die Prüfung durch
+    Datenschutz und Informationssicherheit noch die Mitbestimmung, wo sie gilt.
+  en: >-
+    This decision tree structures the approval of an AI tool. It does not assess specific
+    products, is not legal advice and replaces neither the review by data protection and
+    information security nor co-determination where it applies.
+
+principles:
+  - de: Freigegeben wird immer ein Tool für einen Zweck und eine höchste Datenklasse, nie ein Tool „für alles“.
+    en: Approval is always for a tool, a purpose and a highest data class, never a tool "for everything".
+  - de: Die Freigabe gilt für eine Version, einen Tarif und eine Konfiguration. Ändert sich eines davon, wird neu geprüft.
+    en: The approval applies to one version, plan and configuration. If any of them changes, the tool is reviewed again.
+  - de: Was nicht belegt ist, gilt als nicht erfüllt. Zusagen des Anbieters brauchen eine Quelle, etwa Vertrag, Dokumentation oder Einstellung.
+    en: What is not evidenced counts as not met. Provider commitments need a source, such as the contract, documentation or a setting.
+  - de: Kann das Tool selbstständig handeln, durchläuft jeder Agent darin zusätzlich die Vorprüfung und das Agentic Governance Framework.
+    en: If the tool can act on its own, every agent in it also goes through the triage and the Agentic Governance Framework.
+  - de: Jede Freigabe wird als Eintrag im KI-Inventar festgehalten, mit Owner und Datum der nächsten Prüfung.
+    en: Every approval is recorded as an entry in the AI inventory, with an owner and the date of the next review.
+  - de: Werkzeuge, die das Verhalten von Beschäftigten erfassen, berühren die Mitbestimmung. Den Betriebsrat früh einbeziehen, wo es einen gibt.
+    en: Tools that record the behaviour of employees touch on co-determination. Involve the works council early where there is one.
+
+start: purpose
+
+record:
+  description:
+    de: >-
+      Eintrag im KI-Inventar je Tool, Tarif und Zweck. Ein Agent darf ihn vorbefüllen;
+      freigegeben wird von einem Menschen.
+    en: >-
+      Entry in the AI inventory per tool, plan and purpose. An agent may prefill it; a person
+      approves it.
+  fields:
+    - id: tool
+      required: true
+      label: { de: "Tool, Anbieter, Tarif und Version", en: "Tool, provider, plan and version" }
+    - id: purpose
+      required: true
+      label: { de: Zweck und Nutzergruppen, en: Purpose and user groups }
+      links: [G1-01]
+    - id: data-class
+      required: true
+      label: { de: Höchste freigegebene Datenklasse, en: Highest approved data class }
+      links: [G2-01]
+    - id: tree-version
+      required: true
+      label: { de: Version dieses Entscheidungsbaums, en: Version of this decision tree }
+    - id: answers
+      required: true
+      label: { de: Jede Frage mit Antwort und Nachweis, en: Each question with answer and evidence }
+    - id: outcome
+      required: true
+      label: { de: Ergebnis, en: Outcome }
+    - id: flags
+      required: true
+      label: { de: Auflagen und Hinweise, en: Conditions and notes }
+    - id: tool-owner
+      required: true
+      label: { de: Owner des Tools (verantwortlich für Betrieb und Aktualität), en: Tool owner (responsible for operation and currency) }
+      links: [DAG-P4]
+    - id: approved-by
+      required: true
+      label: { de: Wer hat freigegeben (immer ein Mensch), en: Who approved (always a person) }
+    - id: date
+      required: true
+      label: { de: Datum, en: Date }
+    - id: next-review
+      required: true
+      label: { de: "Nächste Prüfung, spätestens nach 12 Monaten oder bei Änderung", en: "Next review, at the latest after 12 months or on change" }
+      links: [G5-04]
+
+parallel_checks:
+  - text: { de: Datenschutz-Folgenabschätzung bei hohem Risiko für Betroffene, en: Data protection impact assessment where the risk for data subjects is high }
+    refs: ["DSGVO / GDPR Art. 35"]
+    links: [G2-07]
+  - text: { de: Mitbestimmung bei technischen Einrichtungen zur Leistungs- oder Verhaltenskontrolle, en: Co-determination for technical systems that can monitor performance or behaviour }
+    refs: ["BetrVG § 87 Abs. 1 Nr. 6"]
+    links: [G1-04]
+  - text: { de: Informationssicherheit und Zugriffsrechte, en: Information security and access rights }
+    refs: ["ISO/IEC 27001", "NIS2"]
+    links: [G4-02, G4-08]
+  - text: { de: Urheberrecht und Nutzungsrechte an Ein- und Ausgaben, en: Copyright and rights of use for inputs and outputs }
+    refs: ["UrhG"]
+    links: [G1-04]
+
+flags:
+  - id: personal-data
+    text:
+      de: Personenbezogene Daten. Auftragsverarbeitungsvertrag, Rechtsgrundlage und Informationspflichten müssen geklärt sein.
+      en: Personal data. Data processing agreement, legal basis and information duties must be in place.
+    refs: ["DSGVO Art. 6", "DSGVO Art. 28"]
+    links: [G2-02, G2-06, G2-07]
+  - id: no-training-optout
+    text:
+      de: Eingaben können zum Training des Anbieters genutzt werden. Nur für öffentliche Daten freigeben.
+      en: Inputs may be used for the provider's training. Approve for public data only.
+    links: [G2-03, G2-06]
+  - id: third-country
+    text:
+      de: Verarbeitung in einem Drittland ohne Angemessenheitsbeschluss. Übermittlungsgrundlage und Transfer-Folgenabschätzung dokumentieren.
+      en: Processing in a third country without an adequacy decision. Document the transfer mechanism and transfer impact assessment.
+    refs: ["DSGVO Art. 44 ff."]
+    links: [G2-06]
+  - id: weak-admin
+    text:
+      de: Zentrale Verwaltung lückenhaft. Fehlende Funktionen organisatorisch ausgleichen, etwa durch Schulung, Stichproben und begrenzten Nutzerkreis.
+      en: Central administration incomplete. Compensate for missing functions organisationally, for example through training, spot checks and a limited user group.
+    links: [G4-02, G4-08]
+  - id: agents
+    text:
+      de: Das Tool kann selbstständig handeln. Jeden Agenten vor dem Einsatz durch die Vorprüfung führen und ein Level nach dem Agentic Governance Framework zuweisen.
+      en: The tool can act on its own. Run every agent through the triage before use and assign a level under the Agentic Governance Framework.
+    links: [decaid.agentic-governance.levels, DAG-C1, DAG-P4, DAG-P5]
+  - id: generated-content
+    text:
+      de: Das Tool erzeugt Bilder, Videos, Ton oder Texte. Für Veröffentlichungen den Entscheidungsbaum zur Kennzeichnung anwenden.
+      en: The tool generates images, video, audio or text. For publications, apply the labelling decision tree.
+    refs: ["Art. 50"]
+    links: [G3-06, G4-09]
+  - id: monitors-staff
+    text:
+      de: Das Tool erfasst Verhalten oder Eingaben von Beschäftigten. Beschäftigte informieren und, wo vorhanden, den Betriebsrat einbeziehen.
+      en: The tool records behaviour or inputs of employees. Inform employees and, where there is one, involve the works council.
+    refs: ["BetrVG § 87 Abs. 1 Nr. 6", "DSGVO Art. 13"]
+    links: [G1-04, G2-07]
+  - id: ai-literacy
+    text:
+      de: "Nutzer vor dem Start befähigen: was das Tool kann, was nicht und welche Daten hinein dürfen."
+      en: "Enable users before the start: what the tool can do, what it cannot and which data may go in."
+    refs: ["Art. 4"]
+    applies_from: "2025-02-02"
+    links: [G3-03]
+
+nodes:
+  - id: purpose
+    critical: true
+    refs: ["DSGVO Art. 5 Abs. 1 lit. b"]
+    question:
+      de: Ist festgelegt, wofür das Tool genutzt werden soll und von wem?
+      en: Is it defined what the tool will be used for and by whom?
+    help:
+      de: >-
+        Ein Zweck in einem Satz und die Nutzergruppen, etwa „Texte für das Marketing
+        entwerfen, 12 Beschäftigte im Marketing“. „Allgemein ausprobieren“ ist kein Zweck.
+      en: >-
+        A purpose in one sentence and the user groups, such as "drafting marketing copy, 12
+        employees in marketing". "Trying it out in general" is not a purpose.
+    answers:
+      - { id: "yes", label: { de: Ja, en: "Yes" }, next: data-class, flags: [ai-literacy] }
+      - { id: "no", label: { de: Nein, en: "No" }, outcome: clarify-purpose }
+      - { id: unclear, label: { de: Unklar, en: Unclear }, outcome: clarify-purpose }
+
+  - id: data-class
+    critical: true
+    refs: ["DSGVO Art. 4 Nr. 1", "DSGVO Art. 9"]
+    question:
+      de: Welche Daten sollen höchstens in das Tool eingegeben oder ihm zugänglich gemacht werden?
+      en: What is the most sensitive data that will be entered into the tool or made accessible to it?
+    help:
+      de: >-
+        Maßgeblich ist die höchste Klasse, auch wenn sie selten vorkommt. Zugänglich sind auch
+        Daten aus angebundenen Systemen wie Postfach, Ablage oder CRM.
+      en: >-
+        What counts is the highest class, even if it occurs rarely. Data from connected systems
+        such as mailbox, file storage or CRM is also accessible.
+    answers:
+      - id: public
+        label: { de: Nur öffentliche Informationen, en: Public information only }
+        next: training
+      - id: internal
+        label: { de: "Interne Informationen, ohne Personenbezug", en: "Internal information, without personal data" }
+        next: contract
+      - id: personal
+        label: { de: "Vertrauliche oder personenbezogene Daten", en: "Confidential or personal data" }
+        next: contract
+        flags: [personal-data]
+      - id: special
+        label: { de: "Besondere Kategorien personenbezogener Daten oder Geschäftsgeheimnisse", en: "Special categories of personal data or trade secrets" }
+        outcome: stop-specialist-review
+      - { id: unclear, label: { de: Unklar, en: Unclear }, outcome: stop-clarify }
+
+  - id: contract
+    critical: true
+    refs: ["DSGVO Art. 28"]
+    question:
+      de: >-
+        Gibt es eine vertragliche Grundlage für den Unternehmenseinsatz, bei personenbezogenen
+        Daten einen Auftragsverarbeitungsvertrag mit Liste der Unterauftragsverarbeiter?
+      en: >-
+        Is there a contractual basis for business use and, for personal data, a data processing
+        agreement with a list of sub-processors?
+    help:
+      de: Private Konten und Verbrauchertarife erfüllen das in der Regel nicht.
+      en: Personal accounts and consumer plans usually do not meet this.
+    answers:
+      - { id: "yes", label: { de: Ja, en: "Yes" }, next: training }
+      - { id: "no", label: { de: Nein, en: "No" }, outcome: restricted-public }
+      - { id: unclear, label: { de: Unklar, en: Unclear }, outcome: stop-clarify }
+
+  - id: training
+    critical: true
+    refs: ["DSGVO Art. 5 Abs. 1 lit. b"]
+    question:
+      de: Ist vertraglich oder per Einstellung ausgeschlossen, dass der Anbieter Eingaben und Ausgaben zum Training nutzt?
+      en: Is it excluded by contract or by setting that the provider uses inputs and outputs for training?
+    answers:
+      - { id: "yes", label: { de: Ja, en: "Yes" }, next: location }
+      - id: "no"
+        label: { de: Nein, en: "No" }
+        next: location
+        flags: [no-training-optout]
+      - { id: unclear, label: { de: Unklar, en: Unclear }, outcome: stop-clarify }
+
+  - id: location
+    refs: ["DSGVO Art. 44", "DSGVO Art. 45"]
+    question:
+      de: Wo werden die Daten verarbeitet und gespeichert?
+      en: Where is the data processed and stored?
+    help:
+      de: >-
+        Auch Unterauftragsverarbeiter zählen, etwa der Anbieter des Sprachmodells hinter dem
+        Tool.
+      en: >-
+        Sub-processors count too, such as the provider of the language model behind the tool.
+    answers:
+      - id: eu
+        label: { de: "In der EU, im EWR oder in einem Land mit Angemessenheitsbeschluss", en: "In the EU, the EEA or a country with an adequacy decision" }
+        next: administration
+      - id: third-country
+        label: { de: In einem anderen Drittland, en: In another third country }
+        next: administration
+        flags: [third-country]
+      - id: unclear
+        label: { de: Unklar, en: Unclear }
+        next: administration
+        flags: [third-country]
+
+  - id: administration
+    refs: ["DSGVO Art. 32"]
+    question:
+      de: >-
+        Lässt sich das Tool zentral verwalten, also mit Single Sign-on, Rollen und Rechten,
+        abschaltbaren Funktionen und Protokollen?
+      en: >-
+        Can the tool be administered centrally, with single sign-on, roles and permissions,
+        functions that can be switched off, and logs?
+    answers:
+      - { id: "yes", label: { de: "Ja, vollständig", en: "Yes, fully" }, next: autonomy }
+      - id: partial
+        label: { de: Teilweise, en: Partially }
+        next: autonomy
+        flags: [weak-admin]
+      - id: "no"
+        label: { de: Nein, en: "No" }
+        next: autonomy
+        flags: [weak-admin]
+
+  - id: autonomy
+    refs: ["Art. 3 Nr. 1"]
+    question:
+      de: >-
+        Kann das Tool selbstständig handeln, etwa über Agenten, Integrationen oder Aktionen in
+        anderen Systemen?
+      en: >-
+        Can the tool act on its own, for example through agents, integrations or actions in
+        other systems?
+    answers:
+      - id: "yes"
+        label: { de: Ja, en: "Yes" }
+        next: generates
+        flags: [agents]
+      - { id: "no", label: { de: Nein, en: "No" }, next: generates }
+      - id: unclear
+        label: { de: Unklar, en: Unclear }
+        next: generates
+        flags: [agents]
+
+  - id: generates
+    refs: ["Art. 50"]
+    question:
+      de: Erzeugt das Tool Bilder, Videos, Ton oder Texte, die veröffentlicht werden sollen?
+      en: Does the tool generate images, video, audio or text intended for publication?
+    answers:
+      - id: "yes"
+        label: { de: Ja, en: "Yes" }
+        next: monitors
+        flags: [generated-content]
+      - { id: "no", label: { de: Nein, en: "No" }, next: monitors }
+
+  - id: monitors
+    refs: ["BetrVG § 87 Abs. 1 Nr. 6"]
+    question:
+      de: Erfasst das Tool Eingaben, Nutzung oder Verhalten einzelner Beschäftigter in auswertbarer Form?
+      en: Does the tool record inputs, usage or behaviour of individual employees in a form that can be evaluated?
+    help:
+      de: >-
+        Das trifft auf viele Tools zu, etwa über Verläufe, Nutzungsstatistiken oder Admin-Ansichten.
+      en: >-
+        This applies to many tools, for example through histories, usage statistics or admin views.
+    answers:
+      - id: "yes"
+        label: { de: Ja, en: "Yes" }
+        next: conditions
+        flags: [monitors-staff]
+      - { id: "no", label: { de: Nein, en: "No" }, next: conditions }
+      - id: unclear
+        label: { de: Unklar, en: Unclear }
+        next: conditions
+        flags: [monitors-staff]
+
+  - id: conditions
+    refs: []
+    question:
+      de: Sind alle gesammelten Hinweise vor dem Start erfüllt oder als Auflagen mit Owner und Frist festgehalten?
+      en: Are all collected notes met before the start or recorded as conditions with an owner and a deadline?
+    help:
+      de: >-
+        Ein Hinweis zur Nutzung nur öffentlicher Daten begrenzt die Freigabe. Er wird nicht als
+        Auflage erfüllt, sondern als höchste Datenklasse ins Inventar übernommen.
+      en: >-
+        A note restricting use to public data limits the approval. It is not met as a condition
+        but entered in the inventory as the highest data class.
+    answers:
+      - { id: met, label: { de: "Ja, alle erfüllt", en: "Yes, all met" }, outcome: approved }
+      - { id: recorded, label: { de: "Ja, als Auflagen festgehalten", en: "Yes, recorded as conditions" }, outcome: approved-with-conditions }
+      - { id: "no", label: { de: Nein, en: "No" }, outcome: not-yet-approved }
+
+outcomes:
+  - id: approved
+    type: approved
+    title: { de: Freigegeben, en: Approved }
+    text:
+      de: >-
+        Für den genannten Zweck, die Nutzergruppen und die Datenklasse freigegeben. Eintrag ins
+        KI-Inventar mit Owner und nächster Prüfung.
+      en: >-
+        Approved for the stated purpose, user groups and data class. Record in the AI inventory
+        with owner and next review.
+    links: [DAG-P4, G2-06]
+  - id: approved-with-conditions
+    type: approved-with-conditions
+    title: { de: Freigegeben unter Auflagen, en: Approved with conditions }
+    text:
+      de: >-
+        Freigegeben, solange die Auflagen erfüllt werden. Jede Auflage mit Owner und Frist im
+        Inventar führen und zur Frist nachprüfen.
+      en: >-
+        Approved as long as the conditions are met. Keep every condition with owner and deadline
+        in the inventory and check it when due.
+    links: [DAG-P4, G5-04]
+  - id: restricted-public
+    type: restricted
+    title: { de: Nur für öffentliche Informationen, en: Public information only }
+    text:
+      de: >-
+        Ohne Vertrag für den Unternehmenseinsatz darf das Tool nur mit öffentlichen Informationen
+        genutzt werden. Für mehr: Unternehmenstarif und Auftragsverarbeitungsvertrag beschaffen
+        und erneut prüfen.
+      en: >-
+        Without a contract for business use, the tool may only be used with public information.
+        For more: obtain a business plan and a data processing agreement and review again.
+    links: [G2-06]
+  - id: not-yet-approved
+    type: rejected
+    title: { de: Noch nicht freigegeben, en: Not yet approved }
+    text:
+      de: Offene Hinweise zuerst erfüllen oder als Auflagen mit Owner und Frist festhalten, dann erneut prüfen.
+      en: First meet the open notes or record them as conditions with owner and deadline, then review again.
+  - id: clarify-purpose
+    type: stop
+    title: { de: "Stopp: Zweck und Nutzergruppen klären", en: "Stop: clarify purpose and user groups" }
+    text:
+      de: Ohne festgelegten Zweck lässt sich keine Freigabe begründen. Zweck und Nutzergruppen klären, dann erneut prüfen.
+      en: Without a defined purpose no approval can be justified. Clarify purpose and user groups, then review again.
+    links: [G1-01]
+  - id: stop-specialist-review
+    type: stop
+    title: { de: "Stopp: Prüfung durch Datenschutz und Informationssicherheit", en: "Stop: review by data protection and information security" }
+    text:
+      de: >-
+        Für besondere Kategorien personenbezogener Daten oder Geschäftsgeheimnisse reicht dieser
+        Baum nicht. Datenschutzbeauftragte und Informationssicherheit prüfen im Einzelfall.
+      en: >-
+        For special categories of personal data or trade secrets this tree is not enough. The
+        data protection officer and information security review the case individually.
+    links: [G2-02, G2-07]
+  - id: stop-clarify
+    type: stop
+    title: { de: "Stopp: klären, bevor freigegeben wird", en: "Stop: clarify before approval" }
+    text:
+      de: Eine kritische Frage ist unklar. Beim Anbieter oder intern klären und belegen, dann erneut prüfen.
+      en: A critical question is unclear. Clarify and evidence it with the provider or internally, then review again.

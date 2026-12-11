@@ -88,6 +88,40 @@ class Labelling(unittest.TestCase):
                 self.assertNotEqual(step["outcome"]["type"], "no-obligation", given)
 
 
+TOOLS = next(t for t in BUNDLE["decision_trees"] if t["id"] == "decaid.ai-tool-approval")
+
+
+def tool_paths(given=()):
+    step = lg.triage(TOOLS, list(given), "de")
+    if step["status"] == "outcome":
+        yield given, step
+        return
+    for answer in step["answers"]:
+        yield from tool_paths((*given, (step["node"], answer["id"])))
+
+
+class ToolApproval(unittest.TestCase):
+    def test_every_path_ends_and_critical_unclear_stops(self):
+        critical = {n["id"] for n in TOOLS["nodes"] if n.get("critical")}
+        types = set()
+        for given, step in tool_paths():
+            types.add(step["outcome"]["type"])
+            self.assertEqual(step["record"]["approved-by"], "")
+            if any(node in critical and answer == "unclear" for node, answer in given):
+                self.assertEqual(step["outcome"]["type"], "stop", given)
+        self.assertEqual(types, {"approved", "approved-with-conditions", "restricted", "rejected", "stop"})
+
+    def test_doubt_never_leads_to_a_clean_approval(self):
+        """Any 'unclear' answer either stops or leaves a flag behind; it never ends in a plain approval."""
+        for given, step in tool_paths():
+            if any(answer == "unclear" for _, answer in given):
+                self.assertTrue(step["outcome"]["type"] == "stop" or step["flags"], given)
+
+    def test_no_training_optout_limits_to_public_data(self):
+        flags = {f["id"]: f for f in TOOLS["flags"]}
+        self.assertIn("public", flags["no-training-optout"]["text"]["en"].lower())
+
+
 class Catalog(unittest.TestCase):
     def test_gates_cover_every_item_once(self):
         modules = [m["id"] for m in CATALOG.get("modules", [])]
@@ -130,7 +164,7 @@ class CommandLine(unittest.TestCase):
     def test_every_output_carries_the_disclaimer(self):
         gate, level = CATALOG["gates"][0]["id"], FRAMEWORK["levels"][0]["id"]
         for lang in ("de", "en"):
-            for argv in (["triage"], ["triage", f"{TREE['start']}=unclear"], ["labelling"], ["levels"],
+            for argv in (["triage"], ["triage", f"{TREE['start']}=unclear"], ["labelling"], ["tool-approval"], ["levels"],
                          ["controls", level], ["gate", gate], ["triggers"]):
                 code, out = self.run_main("--lang", lang, *argv)
                 self.assertEqual(code, 0, argv)

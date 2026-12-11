@@ -105,7 +105,7 @@ EU AI Act, Urheberrecht, Wettbewerbsrecht), ethisch vertretbar und nachvollziehb
 ### 3.1 Datenschutz und Sicherheit
 
 Wir nutzen nur KI-Werkzeuge, die unseren Sicherheits- und Datenschutzanforderungen genügen
-und freigegeben sind (siehe 5.3). Daten in KI-Anwendungen werden gegen unbefugten Zugriff
+und freigegeben sind (siehe 5.2). Daten in KI-Anwendungen werden gegen unbefugten Zugriff
 und Missbrauch geschützt. → G2-06, G4-02
 
 ### 3.2 Rechtskonformität
@@ -267,8 +267,9 @@ Jeder Vorfall wird analysiert, Erkenntnisse fließen in Anpassungen ein. → DAG
 
 ### 5.2 Technische und organisatorische Maßnahmen
 
-- **Tool-Freigabe:** Nur geprüfte Werkzeuge im Produktiveinsatz. Kriterien: Datensicherheit,
-  Revisionsfähigkeit, Transparenz. Zuständig: {{Rolle}}. → G2-06, G4-08
+- **Tool-Freigabe:** Nur geprüfte Werkzeuge im Produktiveinsatz, jeweils für einen Zweck und eine
+  höchste Datenklasse. Kriterien und Ablauf: [Toolfreigabe](../catalog/decision-trees/ai-tool-approval.yaml),
+  jede Freigabe mit Eintrag im KI-Inventar. Zuständig: {{Rolle}}. → G2-06, G4-08, DAG-P4
 - **Daten:** Sensible Daten bevorzugt mit lokal oder in der EU betriebenen Modellen;
   Schnittstellen zu Systemen wie DMS oder CRM sind dokumentiert. → G2-01, G4-01
 - **Infrastruktur:** {{Optional: Präferenz für europäische Anbieter, eingesetzte Plattformen.}}

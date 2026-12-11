@@ -3,6 +3,7 @@
 
   python scripts/lawful_good.py triage [node=answer ...]
   python scripts/lawful_good.py labelling [node=answer ...]
+  python scripts/lawful_good.py tool-approval [node=answer ...]
   python scripts/lawful_good.py levels
   python scripts/lawful_good.py controls <level-id>
   python scripts/lawful_good.py gate <gate-id> [--module <module-id> ...]
@@ -39,6 +40,13 @@ DISCLAIMER = {
 class UsageError(Exception):
     """The caller asked for something the data does not contain."""
 
+
+
+TREES = {
+    "triage": "decaid.eu-ai-act-triage",
+    "labelling": "decaid.eu-ai-act-labelling",
+    "tool-approval": "decaid.ai-tool-approval",
+}
 
 def localise(value, lang: str):
     """Collapse every {de, en} text in a nested structure to the one language."""
@@ -219,6 +227,8 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("answers", nargs="*", type=parse_answer, metavar="node=answer")
     lb = sub.add_parser("labelling")
     lb.add_argument("answers", nargs="*", type=parse_answer, metavar="node=answer")
+    ta = sub.add_parser("tool-approval")
+    ta.add_argument("answers", nargs="*", type=parse_answer, metavar="node=answer")
     sub.add_parser("levels")
     sub.add_parser("controls").add_argument("level", type=an_id)
     g = sub.add_parser("gate")
@@ -236,8 +246,8 @@ def main(argv: list[str] | None = None) -> int:
     framework = bundle["frameworks"][0]
     catalog = bundle["assessment_catalogs"][0]
     try:
-        if args.cmd in ("triage", "labelling"):
-            tree_id = "decaid.eu-ai-act-triage" if args.cmd == "triage" else "decaid.eu-ai-act-labelling"
+        if args.cmd in TREES:
+            tree_id = TREES[args.cmd]
             result = triage(trees[tree_id], args.answers, args.lang)
         elif args.cmd == "levels":
             result = levels(framework, args.lang)

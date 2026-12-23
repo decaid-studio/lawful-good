@@ -117,6 +117,13 @@ class ToolApproval(unittest.TestCase):
             if any(answer == "unclear" for _, answer in given):
                 self.assertTrue(step["outcome"]["type"] == "stop" or step["flags"], given)
 
+    def test_inventory_template_matches_record(self):
+        import csv
+        path = ROOT / "templates" / "ki-inventar-vorlage.csv"
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            header = next(csv.reader(f, delimiter=";"))
+        self.assertEqual(header, [field["label"]["de"] for field in TOOLS["record"]["fields"]])
+
     def test_no_training_optout_limits_to_public_data(self):
         flags = {f["id"]: f for f in TOOLS["flags"]}
         self.assertIn("public", flags["no-training-optout"]["text"]["en"].lower())

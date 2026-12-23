@@ -69,6 +69,10 @@ e-mails through all five steps: triage answers with justifications, clearance le
 controls, an excerpt of the assessment, the decision with conditions, and the triggers. A
 variant shows the stop when the same agent would screen job applications. (German for now.)
 
+[A second example](examples/toolfreigabe-schreibassistent.md) approves a fictional AI writing
+assistant: from the tree's answers to conditions with owners and the entry in the AI inventory.
+An empty inventory you can open in any spreadsheet: [`templates/ki-inventar-vorlage.csv`](templates/ki-inventar-vorlage.csv).
+
 ## Principle
 
 **Automate up to the judgement call, then a human decides.**
@@ -83,7 +87,7 @@ catalog/decision-trees/   EU AI Act triage
 catalog/frameworks/       Agentic Governance Framework
 catalog/assessments/      AI system assessment catalog
 crosswalks/               Links between catalogs
-templates/                AI policy template (Markdown)
+templates/                AI policy template (Markdown), AI inventory (CSV)
 schema/                   JSON Schemas
 skill/lawful-good/        Agent skill (SKILL.md and script) for Claude and Langdock
 tools/lg.py               Validate, build and run the triage
@@ -204,7 +208,10 @@ Inhalt:
 Ausprobieren: `python tools/lg.py triage`, für die Kennzeichnung `--tree eu-ai-act-labelling`, für die Toolfreigabe `--tree ai-tool-approval`
 
 Beispiel: Der [Beispielfall](examples/kundenservice-agent.md) führt einen fiktiven Agenten für
-Kundenmails durch alle fünf Schritte, von der Vorprüfung bis zu den Triggern.
+Kundenmails durch alle fünf Schritte, von der Vorprüfung bis zu den Triggern. Ein
+[zweiter Beispielfall](examples/toolfreigabe-schreibassistent.md) gibt einen KI-Schreibassistenten
+frei, bis zum Eintrag im KI-Inventar. Die leere [Inventar-Vorlage](templates/ki-inventar-vorlage.csv)
+öffnet sich in Excel oder jeder Tabelle.
 
 Aktualisierung: Wir prüfen alle Inhalte monatlich und passen sie an, wenn sich der AI Act oder
 offizielle Leitlinien ändern. Jede Änderung steht im [CHANGELOG.md](CHANGELOG.md).

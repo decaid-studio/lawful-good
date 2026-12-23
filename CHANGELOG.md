@@ -16,6 +16,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- AI inventory template (`templates/ki-inventar-vorlage.csv`, semicolon-separated for Excel),
+  columns taken from the tool approval tree's record; a test keeps them in sync.
+- Worked example of a fictional tool approval (`examples/toolfreigabe-schreibassistent.md`),
+  with conditions, inventory entry and two variants.
 - AI tool approval and AI inventory decision tree (DE/EN): purpose, data class, contract,
   training opt-out, data location, administration, autonomy, generated content, monitoring of
   staff. The record is the inventory entry. Tool-neutral, no product assessments. Run with
